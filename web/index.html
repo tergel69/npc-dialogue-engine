@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Infinite NPC Dialogue Engine</title>
+  <link rel="stylesheet" href="styles.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=Crimson+Text:ital,wght@0,400;0,600;1,400&family=JetBrains+Mono:wght@400&display=swap" rel="stylesheet" />
+</head>
+<body>
+  <div id="app">
+    <!-- Header -->
+    <header class="header">
+      <div class="header-content">
+        <h1 class="title">Infinite NPC Dialogue Engine</h1>
+        <p class="subtitle">Persistent memories &middot; Dynamic personalities &middot; Emergent gossip</p>
+        <div class="status-bar">
+          <span id="llm-status" class="status-badge">Checking...</span>
+          <span id="npc-count" class="status-badge">0 NPCs</span>
+        </div>
+      </div>
+    </header>
+
+    <main class="main-layout">
+      <!-- NPC Panel (Left) -->
+      <aside class="npc-panel">
+        <div class="panel-header">
+          <h2>Town NPCs</h2>
+          <button id="btn-create-npc" class="btn btn-sm" title="Create NPC">+ New NPC</button>
+        </div>
+        <div id="npc-list" class="npc-list"></div>
+        <div class="gossip-section">
+          <div class="panel-header">
+            <h3>Gossip Feed</h3>
+            <button id="btn-trigger-gossip" class="btn btn-sm btn-gossip" title="Trigger gossip">Trigger Gossip</button>
+          </div>
+          <div id="gossip-feed" class="gossip-feed">
+            <p class="gossip-empty">No gossip yet. NPCs will start chatting soon...</p>
+          </div>
+        </div>
+      </aside>
+
+      <!-- Dialogue Area (Center) -->
+      <section class="dialogue-area">
+        <div id="no-npc-selected" class="empty-state">
+          <div class="empty-icon">&#x1F3F0;</div>
+          <h2>Welcome to the Town</h2>
+          <p>Select an NPC from the panel to start a conversation.<br/>
+          Each NPC remembers your interactions, forms opinions, and gossips with others.</p>
+        </div>
+        <div id="dialogue-container" class="dialogue-container hidden">
+          <div class="dialogue-header">
+            <div class="npc-avatar-large" id="active-npc-avatar"></div>
+            <div class="npc-info">
+              <h2 id="active-npc-name"></h2>
+              <p id="active-npc-occupation" class="npc-occupation"></p>
+              <div class="npc-meta">
+                <span id="active-npc-mood" class="mood-badge"></span>
+                <span id="active-npc-location" class="location-badge"></span>
+              </div>
+            </div>
+            <button id="btn-npc-details" class="btn btn-sm" title="View NPC details">Details</button>
+          </div>
+          <div id="dialogue-messages" class="dialogue-messages"></div>
+          <div class="dialogue-input-area">
+            <input type="text" id="player-name" class="player-name-input" placeholder="Your name" value="Player" />
+            <div class="input-row">
+              <input type="text" id="player-message" class="message-input" placeholder="Say something to the NPC..." />
+              <button id="btn-send" class="btn btn-primary">Send</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Info Panel (Right) -->
+      <aside class="info-panel" id="info-panel">
+        <div class="panel-header">
+          <h2>NPC Details</h2>
+          <button id="btn-close-info" class="btn btn-sm">&times;</button>
+        </div>
+        <div id="info-content" class="info-content"></div>
+      </aside>
+    </main>
+
+    <!-- Create NPC Modal -->
+    <div id="create-npc-modal" class="modal hidden">
+      <div class="modal-backdrop"></div>
+      <div class="modal-content">
+        <h2>Create New NPC</h2>
+        <form id="create-npc-form">
+          <label>Name <input type="text" name="name" required placeholder="e.g. Theron the Wise" /></label>
+          <label>Occupation <input type="text" name="occupation" placeholder="e.g. Alchemist" /></label>
+          <label>Backstory <textarea name="backstory" rows="3" placeholder="Their history and motivations..."></textarea></label>
+          <label>Speech Style <input type="text" name="speech_style" placeholder="e.g. Formal, uses archaic words" /></label>
+          <label>Location <input type="text" name="location" placeholder="e.g. The Mystic Tower" /></label>
+          <label>Quirks <input type="text" name="quirks" placeholder="Comma-separated quirks" /></label>
+          <fieldset>
+            <legend>Personality (Big Five)</legend>
+            <label class="slider-label">Openness <input type="range" name="openness" min="0" max="100" value="50" /> <span class="range-val">0.5</span></label>
+            <label class="slider-label">Conscientiousness <input type="range" name="conscientiousness" min="0" max="100" value="50" /> <span class="range-val">0.5</span></label>
+            <label class="slider-label">Extraversion <input type="range" name="extraversion" min="0" max="100" value="50" /> <span class="range-val">0.5</span></label>
+            <label class="slider-label">Agreeableness <input type="range" name="agreeableness" min="0" max="100" value="50" /> <span class="range-val">0.5</span></label>
+            <label class="slider-label">Neuroticism <input type="range" name="neuroticism" min="0" max="100" value="50" /> <span class="range-val">0.5</span></label>
+          </fieldset>
+          <div class="modal-actions">
+            <button type="button" id="btn-cancel-create" class="btn">Cancel</button>
+            <button type="submit" class="btn btn-primary">Create NPC</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
